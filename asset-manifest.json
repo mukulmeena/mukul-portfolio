@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/mukul-portfolio/static/css/main.e7746fcb.css",
-    "main.js": "/mukul-portfolio/static/js/main.30f23e59.js",
+    "main.js": "/mukul-portfolio/static/js/main.dd10132f.js",
     "index.html": "/mukul-portfolio/index.html",
     "main.e7746fcb.css.map": "/mukul-portfolio/static/css/main.e7746fcb.css.map",
-    "main.30f23e59.js.map": "/mukul-portfolio/static/js/main.30f23e59.js.map"
+    "main.dd10132f.js.map": "/mukul-portfolio/static/js/main.dd10132f.js.map"
   },
   "entrypoints": [
     "static/css/main.e7746fcb.css",
-    "static/js/main.30f23e59.js"
+    "static/js/main.dd10132f.js"
   ]
 }
