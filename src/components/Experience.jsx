@@ -1,93 +1,49 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { experiences } from "../constants";
-import Footer from "./Footer";
+import { experience } from "../constants";
+import { BulletList, Reveal, Section } from "./ui";
 
-const Experience = () => {
-  return (
-    <motion.div
-      className="experience bg-black w-full text-white pt-20 pb-16 overflow-hidden"
-      id="experience"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h2
-          initial={{ y: -50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-4xl sm:text-5xl font-extrabold mb-12 text-center"
-        >
-          Work Experience
-        </motion.h2>
-        <div className="space-y-20">
-          {experiences.map((experience, index) => (
-            <motion.div
-              key={index}
-              initial={{ x: index % 2 === 0 ? -100 : 100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="flex flex-col md:flex-row items-center gap-8"
-            >
-              <div className="w-full md:w-1/3">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-gray-800 pl-2 pr-6 pt-4 rounded-lg shadow-lg h-full flex flex-col justify-between"
-                >
-                  <div>
-                    <a
-                      href={experience.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <img
-                        src={experience.logo}
-                        alt={experience.company}
-                        className="w-full h-24 object-contain mb-4"
-                      />
-                    </a>
-                    <h3 className="text-xl font-bold text-left">
-                      {experience.company}
-                    </h3>
+const Experience = () => (
+  <Section
+    id="experience"
+    eyebrow="Experience"
+    title="Where I've worked"
+    intro="Promoted to Technical Lead in July 2026 after building most of CatVera as a software engineer."
+  >
+    <div className="space-y-6">
+      {experience.map((job) => (
+        <Reveal key={`${job.company}-${job.roles[0].period}`}>
+          <article className="card p-6 sm:p-8">
+            <header className="flex items-center gap-4">
+              <a href={job.url} target="_blank" rel="noreferrer" className="flex-none">
+                <img
+                  src={job.logo}
+                  alt={job.company}
+                  className="h-12 w-12 rounded-xl bg-white object-contain p-1.5"
+                />
+              </a>
+              <div>
+                <h3 className="text-xl font-semibold text-white">{job.company}</h3>
+                <p className="text-sm text-slate-400">{job.location}</p>
+              </div>
+            </header>
+
+            <ol className="mt-6 space-y-8 border-l border-slate-800 pl-6">
+              {job.roles.map((role) => (
+                <li key={role.title} className="relative">
+                  <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-400 bg-slate-950" />
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h4 className="text-lg font-semibold text-white">{role.title}</h4>
+                    <p className="text-sm text-slate-400">{role.period}</p>
                   </div>
-                  <p className="text-gray-400 mt-auto">{experience.duration}</p>
-                </motion.div>
-              </div>
-              <div className="w-full md:w-2/3">
-                <h4 className="text-2xl font-bold mb-4">{experience.role}</h4>
-                <ul className="space-y-3">
-                  {experience.points.map((point, pointIndex) => (
-                    <motion.li
-                      key={pointIndex}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: pointIndex * 0.1 }}
-                      className="flex items-start"
-                    >
-                      <svg
-                        className="w-4 h-4 text-green-500 mr-2 flex-shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M5 13l4 4L19 7"
-                        ></path>
-                      </svg>
-                      <span className="text-gray-300">{point}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-      <Footer />
-    </motion.div>
-  );
-};
+                  <BulletList items={role.points} className="mt-3" />
+                </li>
+              ))}
+            </ol>
+          </article>
+        </Reveal>
+      ))}
+    </div>
+  </Section>
+);
 
 export default Experience;
