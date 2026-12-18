@@ -279,6 +279,6 @@ export const skills = [
   { group: "Security", items: ["Auth0", "OAuth 2.0", "JWT", "Role-based access control"] },
 ];
 
-export const EMAIL_JS_SERVICE_ID = "service_pacm4fl";
+export const EMAIL_JS_SERVICE_ID = "service_5wyllwa";
 export const EMAIL_JS_TEMPLATE_ID = "template_zxffl44";
 export const EMAIL_JS_PUBLIC_KEY = "mKZB7tIh2zgtfa-X9";
